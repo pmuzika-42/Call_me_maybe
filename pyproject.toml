@@ -1,0 +1,26 @@
+[project]
+name = "call-me-maybe"
+version = "0.1.0"
+description = "Function calling using constrained decoding"
+requires-python = ">=3.10"
+dependencies = [
+    "llm-sdk",
+    "numpy",
+    "pydantic",
+]
+
+[tool.uv.sources]
+llm-sdk = { path = "llm_sdk", editable = true }
+
+[tool.uv]
+constraint-dependencies = [
+    "torch==2.10.0",
+    "transformers==5.0.0",
+    "huggingface-hub==1.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+]
